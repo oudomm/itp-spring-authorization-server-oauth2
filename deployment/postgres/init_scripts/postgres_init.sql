@@ -1,0 +1,1 @@
+CREATE DATABASE itp_auth_db OWNER itpusr ENCODING 'UTF8';

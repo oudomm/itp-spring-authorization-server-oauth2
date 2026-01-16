@@ -1,0 +1,21 @@
+services:
+  itp-hw-auth-postgres:
+    image: postgres:17.5-bullseye
+    container_name: itp-hw-auth-postgres
+    environment:
+      POSTGRES_USER: itpusr
+      POSTGRES_PASSWORD: 123
+    ports:
+      - "5434:5432"
+    volumes:
+      - ./init_scripts/postgres_init.sql:/docker-entrypoint-initdb.d/postgres_init.sql
+      - itp-hw-auth-postgres-vol:/var/lib/postgresql/data
+    networks:
+      - itp-net
+
+volumes:
+  itp-hw-auth-postgres-vol:
+
+networks:
+  itp-net:
+    external: true
